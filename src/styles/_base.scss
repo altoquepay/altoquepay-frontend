@@ -46,7 +46,7 @@ h3 {
 }
 
 a {
-  color: var(--brand-hover);
+  color: var(--brand-text);
   text-decoration: none;
   font-weight: 600;
 
@@ -99,7 +99,7 @@ a {
 }
 
 .text-brand {
-  color: var(--brand-hover);
+  color: var(--brand-text);
 }
 
 .sr-only {
@@ -236,5 +236,17 @@ a {
   .grid.cols-4,
   .grid.cols-5 {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Quien pide menos movimiento en su sistema no ve animaciones ni transiciones. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -264,3 +264,12 @@ select.ng-invalid.ng-touched {
 .filters {
   @extend .toolbar;
 }
+
+/* En el celular los campos van a 16 px: se leen mejor y el navegador no hace zoom al tocarlos. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

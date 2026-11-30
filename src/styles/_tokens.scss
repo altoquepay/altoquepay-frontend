@@ -7,6 +7,8 @@
   --brand-bright: #00dfc4;
   --brand-soft: #e3f6f3;
   --brand-softer: #f0fbf9;
+  // Marca como texto sobre fondo claro: la de botones no llega al contraste 4.5:1 de WCAG AA.
+  --brand-text: #0a786b;
 
   // Navegación oscura
   --nav-top: #081a2e;
@@ -23,16 +25,16 @@
   --line-strong: #d6dee7;
   --ink: #0f1b2d;
   --ink-2: #344256;
-  --muted: #6b7a8c;
+  --muted: #5d6b7c; // 5:1 sobre el fondo de la app
 
-  // Estados
-  --ok: #138a63;
+  // Estados (texto con contraste de al menos 4.5:1 sobre su fondo suave y sobre blanco)
+  --ok: #0f7a57;
   --ok-soft: #e3f6ec;
-  --info: #2f7fb5;
+  --info: #2a6fa0;
   --info-soft: #e4f1fa;
-  --warn: #b26a1d;
+  --warn: #985812;
   --warn-soft: #fdf1df;
-  --bad: #d23b3b;
+  --bad: #c03030;
   --bad-soft: #fdecec;
   --violet: #8b5cf6;
   --violet-soft: #f1ebff;
