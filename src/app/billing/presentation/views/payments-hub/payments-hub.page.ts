@@ -14,7 +14,6 @@ import { ErrorAlert } from '../../../../shared/presentation/components/error-ale
 import { Icon } from '../../../../shared/presentation/components/icon/icon';
 import { Pager } from '../../../../shared/presentation/components/pager/pager';
 import { FechaPipe } from '../../../../shared/presentation/pipes/fecha.pipe';
-import { MesPipe } from '../../../../shared/presentation/pipes/mes.pipe';
 import { PctPipe } from '../../../../shared/presentation/pipes/pct.pipe';
 import { SolesPipe } from '../../../../shared/presentation/pipes/soles.pipe';
 import { ToastService } from '../../../../shared/application/toast.service';
@@ -44,7 +43,7 @@ interface Obligation {
   selector: 'app-payments-hub',
   templateUrl: './payments-hub.page.html',
   styleUrl: './payments-hub.page.scss',
-  imports: [RouterLink, Badge, EmptyState, ErrorAlert, Icon, Pager, SolesPipe, PctPipe, FechaPipe, MesPipe],
+  imports: [RouterLink, Badge, EmptyState, ErrorAlert, Icon, Pager, SolesPipe, PctPipe, FechaPipe],
 })
 export class PaymentsHubPage implements OnInit {
   private readonly purchasesApi = inject(PurchasesService);
