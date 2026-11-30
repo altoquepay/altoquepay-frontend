@@ -180,7 +180,7 @@
   @let s = sim();
   <div class="summary-bar">
     <div><span class="chip-icon sm"><app-icon name="cart" [size]="17" /></span>
-      <div><div class="label">Monto financiado</div><div class="value">{{ s ? (s.capitalized_amount ?? s.amount | soles) : '—' }}</div></div></div>
+      <div><div class="label">Monto financiado</div><div class="value">{{ s ? (s.amount | soles) : '—' }}</div></div></div>
     <div><span class="chip-icon sm violet"><app-icon name="percent" [size]="17" /></span>
       <div><div class="label">Interés estimado</div><div class="value">{{ s ? (s.ordinary_interest | soles) : '—' }}</div></div></div>
     <div><span class="chip-icon sm blue"><app-icon name="file" [size]="17" /></span>

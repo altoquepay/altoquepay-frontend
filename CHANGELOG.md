@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-30
+
+Requires backend API `2.1.0`, which counts the grace interest in a purchase's interest. With `2.0.0`, amount plus interest would fall short of the total of a purchase with grace weeks.
+
+### Changed
+- **Credit**: *Monto financiado* in the new sale summary and the purchase detail is what was bought, also with grace weeks. The grace interest shows in *Interés estimado*, as the API now counts it, so amount plus interest is the total.
+- **Support**: the help page says that weekly installments are even and go up after a grace week.
+
 ## [1.0.0] - 2026-11-30
 
 Requires backend API `2.0.0`: it rejects TEAs of 0, more than 20 weeks and prices below S/ 0.10, which earlier versions of this app still allowed.
