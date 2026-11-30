@@ -48,6 +48,15 @@ export class ProductFormPage implements OnInit {
   }
 
   save(): void {
+    // Solo al guardar: los productos anteriores a 2.0.0 con precio menor deben poder abrirse.
+    if (Number(this.m.cash_price) < 0.1) {
+      this.error.set('El precio al contado debe ser de al menos S/ 0.10.');
+      return;
+    }
+    if (Number(this.m.list_price) < 0.1) {
+      this.error.set('El precio de lista debe ser de al menos S/ 0.10.');
+      return;
+    }
     this.busy.set(true);
     this.error.set(null);
     const body: ProductDetails = {

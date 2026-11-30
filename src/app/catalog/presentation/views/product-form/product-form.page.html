@@ -28,8 +28,8 @@
       <label class="field">Proveedor<input name="supplier" [(ngModel)]="m.supplier" maxlength="100" /></label>
     </div>
     <div class="form-row">
-      <label class="field">Precio al contado (S/)<input name="cash" inputmode="decimal" [(ngModel)]="m.cash_price" required pattern="^\d+(\.\d{1,2})?$" /></label>
-      <label class="field">Precio de lista (S/) <small>el que se usa al crédito</small><input name="list" inputmode="decimal" [(ngModel)]="m.list_price" required pattern="^\d+(\.\d{1,2})?$" /></label>
+      <label class="field">Precio al contado (S/) <small>mínimo S/ 0.10</small><input name="cash" inputmode="decimal" [(ngModel)]="m.cash_price" required pattern="^\d+(\.\d{1,2})?$" /></label>
+      <label class="field">Precio de lista (S/) <small>el que se usa al crédito · mínimo S/ 0.10</small><input name="list" inputmode="decimal" [(ngModel)]="m.list_price" required pattern="^\d+(\.\d{1,2})?$" /></label>
     </div>
     @if (product()) {
       <p class="muted small" style="margin: 0">Las compras ya registradas conservan el precio que copiaron.</p>
