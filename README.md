@@ -73,25 +73,31 @@ The layout adapts from 320 px phones to wide screens. Below 960 px the sidebar b
 
 ## Project structure
 
-The `src/app` folders follow the bounded contexts of the backend:
+The `src/app` folders follow the bounded contexts of the backend, and each context is split in layers:
 
 ```text
 src/app/
-  core/          errors (API error codes in Spanish), guards and the auth interceptor
-  shared/        components (icon, pager, badge, error alert, toasts, schedule table), pipes, models, services and utils
-  layout/        shell with the side menu for each role
-  iam/           sign in, passwords and access codes; AuthService
+  iam/           sign in, passwords and access codes; guards and the auth interceptor
   stores/        store registration, profile and administration
   customers/     customer accounts, access codes and trusted store
   catalog/       products and their images
-  credit/        credit purchases and weekly installments
+  credit/        credit purchases, weekly installments and the payment plan rules
   billing/       cycles, account statements and payments
   reporting/     dashboard, period report and customer portal
   regulation/    BCRP rate caps
   support/       help and support page
+  shared/        what every context uses (see below)
 ```
 
-Each context has `model/` (API resources), `services/` (one service per API area) and `pages/` (routed screens: `name.page.ts`, `name.page.html`, `name.page.scss`). Routes are lazy loaded from `app.routes.ts`.
+| Layer | Holds |
+| --- | --- |
+| `domain/model/` | The resources the API answers and the business rules that need no HTTP, such as `credit/domain/model/payment-plan.ts` |
+| `infrastructure/` | The services that call the API (one per API area); in `iam/`, also the guards and the auth interceptor |
+| `presentation/views/` | The routed screens: `name.page.ts`, `name.page.html`, `name.page.scss` |
+| `presentation/components/` | The pieces a context reuses in its own screens |
+| `presentation/<context>.routes.ts` | The routes of the context, lazy loaded |
+
+`app.routes.ts` only puts each context's routes inside its panel (public, `store`, `portal` and `admin`) and guards each panel by role. `shared/` keeps the same layers: `domain/model/` (page of results), `application/` (toasts), `infrastructure/` (API error codes in Spanish, query params, health check) and `presentation/` (`components/` such as the shell, icon, pager, badge and schedule table, plus `pipes/`, `validators/` and `utils/`).
 
 ## API
 
