@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Testing**: `tests/responsive.mjs` checks with Playwright that the public and store pages do not overflow from 320 to 1440 px; the README explains how to run it.
 - **Core**: Spanish messages for `LATE_TEA_NOT_ABOVE_TEA` and `INVALID_GRACE_WEEKS`, which explains the grace rules.
 - **Core**: Spanish messages for the backend `2.0.0` errors `PRICE_TOO_LOW` (with the field and the minimum the API sends), `TEA_NOT_ABOVE_ZERO` (including a customer account saved with TEA 0 before 2.0.0, which asks to edit the account's TEA first) and `INSTALLMENTS_CANNOT_BE_EQUAL` (which suggests fewer installments), and `INVALID_MAX_WEEKS` now says 1 to 20; `MAX_WEEKS_EXCEEDED` shows the maximum weeks the API sends.
+- **Credit**: when backend `2.0.0` rejects a purchase because the customer's account still has a TEA of 0, *Nueva compra* links to the account to edit its TEA.
 
 ### Changed
 - **Stores**: the store profile requires a TEA above 0 and a maximum of 1 to 20 weekly installments, as backend `2.0.0` does.
