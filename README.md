@@ -2,7 +2,7 @@
 
 Web frontend of **AlToquePay**, a web application for small neighborhood businesses (corner stores, bakeries, butcher shops, hair salons and similar) to manage the credit they grant to their customers. It replaces the paper notebook with a digital, automated record of customers, credit purchases, payment schedules and late payments.
 
-> **Status:** stable (`1.x`). Every screen is built on top of [altoquepay-backend](https://github.com/altoquepay/altoquepay-backend) API `2.0.0`, which this version requires. The UI is in Spanish. Deployed at https://altoquepay-frontend.web.app.
+> **Status:** stable (`1.x`). Every screen is built on top of [altoquepay-backend](https://github.com/altoquepay/altoquepay-backend) API `2.1.0`, which this version requires. The UI is in Spanish. Deployed at https://altoquepay-frontend.web.app.
 
 ## Overview
 
