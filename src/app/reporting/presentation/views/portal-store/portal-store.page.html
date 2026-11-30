@@ -22,7 +22,7 @@
     @case ('summary') {
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Vence</th><th>Compra</th><th>Cuota</th><th class="right">Monto</th><th>Estado</th></tr></thead>
+          <thead><tr><th scope="col">Vence</th><th scope="col">Compra</th><th scope="col">Cuota</th><th scope="col" class="right">Monto</th><th scope="col">Estado</th></tr></thead>
           <tbody>
             @for (i of o.installments; track i.installment_id) {
               <tr><td>{{ i.due_date | fecha }}</td><td>#{{ i.purchase_id }}</td><td>N° {{ i.number }}</td><td class="num">{{ i.amount | soles }}</td><td><app-badge [value]="i.status" /></td></tr>
@@ -35,7 +35,7 @@
       <div class="grid" [style.grid-template-columns]="schedule() ? '1fr 1fr' : '1fr'" style="align-items: start">
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Fecha</th><th>Modo</th><th class="right">Monto</th><th class="right">Interés</th><th>Estado</th></tr></thead>
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Modo</th><th scope="col" class="right">Monto</th><th scope="col" class="right">Interés</th><th scope="col">Estado</th></tr></thead>
             <tbody>
               @for (p of purchases(); track p.purchase_id) {
                 <tr class="clickable" (click)="openSchedule(p)">

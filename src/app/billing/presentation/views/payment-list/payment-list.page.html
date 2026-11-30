@@ -22,7 +22,7 @@
 <app-error [message]="error()" />
 <div class="table-wrap">
   <table>
-    <thead><tr><th>#</th><th>Fecha</th><th>Cuenta</th><th>Tipo</th><th>Aplicado a</th><th class="right">Mora</th><th class="right">Interés</th><th class="right">Capital</th><th class="right">Total</th><th class="right">Ahorro</th></tr></thead>
+    <thead><tr><th scope="col">#</th><th scope="col">Fecha</th><th scope="col">Cuenta</th><th scope="col">Tipo</th><th scope="col">Aplicado a</th><th scope="col" class="right">Mora</th><th scope="col" class="right">Interés</th><th scope="col" class="right">Capital</th><th scope="col" class="right">Total</th><th scope="col" class="right">Ahorro</th></tr></thead>
     <tbody>
       @for (p of data()?.items ?? []; track p.id) {
         <tr>

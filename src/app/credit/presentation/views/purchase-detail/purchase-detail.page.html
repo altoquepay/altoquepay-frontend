@@ -91,8 +91,8 @@
           En las semanas de gracia no se paga y su interés se suma al saldo.</p>
         <div class="table-wrap">
           <table class="schedule">
-            <thead><tr><th>N°</th><th>Vence</th><th>Periodo gracia</th><th class="right">Saldo inicial</th><th class="right">Interés</th>
-              <th class="right">Amortización</th><th class="right">Cuota</th><th class="right">Saldo final</th><th>Estado</th></tr></thead>
+            <thead><tr><th scope="col">N°</th><th scope="col">Vence</th><th scope="col">Periodo gracia</th><th scope="col" class="right">Saldo inicial</th><th scope="col" class="right">Interés</th>
+              <th scope="col" class="right">Amortización</th><th scope="col" class="right">Cuota</th><th scope="col" class="right">Saldo final</th><th scope="col">Estado</th></tr></thead>
             <tbody>
               @for (r of planRows(schedule(), p.grace_periods); track r.date; let n = $index) {
                 @if (r.grace; as g) {
@@ -141,7 +141,7 @@
       <h3 style="margin-top: 22px">Productos</h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Producto</th><th class="right">Cant.</th><th class="right">P. lista</th><th class="right">Subtotal</th></tr></thead>
+          <thead><tr><th scope="col">Producto</th><th scope="col" class="right">Cant.</th><th scope="col" class="right">P. lista</th><th scope="col" class="right">Subtotal</th></tr></thead>
           <tbody>
             @for (it of p.items; track it.product_id) {
               <tr>

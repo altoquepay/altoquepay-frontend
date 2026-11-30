@@ -5,7 +5,7 @@
 <app-error [message]="error()" />
 <div class="table-wrap">
   <table>
-    <thead><tr><th>ID</th><th>Bodega</th><th>RUC</th><th>Registrada</th><th class="right">Clientes</th><th>Estado</th><th></th></tr></thead>
+    <thead><tr><th scope="col">ID</th><th scope="col">Bodega</th><th scope="col">RUC</th><th scope="col">Registrada</th><th scope="col" class="right">Clientes</th><th scope="col">Estado</th><th scope="col"></th></tr></thead>
     <tbody>
       @for (s of data()?.items ?? []; track s.id) {
         <tr>

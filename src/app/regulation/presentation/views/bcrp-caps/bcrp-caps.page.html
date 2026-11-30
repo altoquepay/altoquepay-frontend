@@ -9,7 +9,7 @@
 <div class="grid" style="grid-template-columns: minmax(0, 1fr) 340px; align-items: start">
   <div class="table-wrap">
     <table>
-      <thead><tr><th>ID</th><th>Vigente desde</th><th>Hasta</th><th class="right">TEA máx.</th></tr></thead>
+      <thead><tr><th scope="col">ID</th><th scope="col">Vigente desde</th><th scope="col">Hasta</th><th scope="col" class="right">TEA máx.</th></tr></thead>
       <tbody>
         @for (c of caps(); track c.id) {
           <tr><td>{{ c.id }}</td><td>{{ c.valid_from | fecha }}</td><td>{{ c.valid_to | fecha }}</td><td class="num">{{ c.max_tea | pct: 7 }}</td></tr>

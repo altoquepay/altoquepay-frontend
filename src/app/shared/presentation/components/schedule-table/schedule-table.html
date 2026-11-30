@@ -1,8 +1,8 @@
 <div class="table-wrap">
   <table class="schedule">
     <thead>
-      <tr><th>N°</th><th>Vence</th><th>Periodo gracia</th><th class="right">Saldo inicial</th><th class="right">Interés</th>
-        <th class="right">Amortización</th><th class="right">Cuota</th><th class="right">Saldo final</th>@if (showStatus()) { <th>Estado</th> }</tr>
+      <tr><th scope="col">N°</th><th scope="col">Vence</th><th scope="col">Periodo gracia</th><th scope="col" class="right">Saldo inicial</th><th scope="col" class="right">Interés</th>
+        <th scope="col" class="right">Amortización</th><th scope="col" class="right">Cuota</th><th scope="col" class="right">Saldo final</th>@if (showStatus()) { <th scope="col">Estado</th> }</tr>
     </thead>
     <tbody>
       @for (r of rows(); track r.date; let n = $index) {

@@ -9,7 +9,7 @@
 <app-error [message]="error()" [retryable]="true" (retry)="refresh()" />
 <div class="table-wrap">
   <table>
-    <thead><tr><th></th><th>Código</th><th>Descripción</th><th>Marca</th><th>Categoría</th><th>Unidad</th><th class="right">Contado</th><th class="right">Lista</th><th>Estado</th></tr></thead>
+    <thead><tr><th scope="col"></th><th scope="col">Código</th><th scope="col">Descripción</th><th scope="col">Marca</th><th scope="col">Categoría</th><th scope="col">Unidad</th><th scope="col" class="right">Contado</th><th scope="col" class="right">Lista</th><th scope="col">Estado</th></tr></thead>
     <tbody>
       @for (p of data()?.items ?? []; track p.id) {
         <tr class="clickable" (click)="router.navigate(['/store/products', p.id])">

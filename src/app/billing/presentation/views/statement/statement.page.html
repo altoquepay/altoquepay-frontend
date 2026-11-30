@@ -28,7 +28,7 @@
       <h2>Compras del ciclo</h2>
       <div class="table-wrap">
       <table>
-        <thead><tr><th>#</th><th>Fecha</th><th>Modo</th><th class="right">Monto</th><th class="right">Interés</th><th>Estado</th></tr></thead>
+        <thead><tr><th scope="col">#</th><th scope="col">Fecha</th><th scope="col">Modo</th><th scope="col" class="right">Monto</th><th scope="col" class="right">Interés</th><th scope="col">Estado</th></tr></thead>
         <tbody>
           @for (p of s.purchases; track p.purchase_id) {
             <tr class="clickable" [routerLink]="['/store/purchases', p.purchase_id]">

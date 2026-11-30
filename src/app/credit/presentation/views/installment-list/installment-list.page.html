@@ -15,7 +15,7 @@
 <app-error [message]="error()" [retryable]="true" (retry)="refresh()" />
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Vence</th><th>Compra</th><th>Cuenta</th><th>N°</th><th class="right">Interés</th><th class="right">Amortización</th><th class="right">Cuota</th><th>Estado</th><th></th></tr></thead>
+    <thead><tr><th scope="col">Vence</th><th scope="col">Compra</th><th scope="col">Cuenta</th><th scope="col">N°</th><th scope="col" class="right">Interés</th><th scope="col" class="right">Amortización</th><th scope="col" class="right">Cuota</th><th scope="col">Estado</th><th scope="col"></th></tr></thead>
     <tbody>
       @for (i of data()?.items ?? []; track $index) {
         <tr>

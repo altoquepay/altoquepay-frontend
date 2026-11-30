@@ -45,7 +45,7 @@
     @case ('purchases') {
       <div class="table-wrap">
         <table>
-          <thead><tr><th>#</th><th>Fecha</th><th>Modo</th><th class="right">Monto</th><th class="right">Total</th><th>Estado</th></tr></thead>
+          <thead><tr><th scope="col">#</th><th scope="col">Fecha</th><th scope="col">Modo</th><th scope="col" class="right">Monto</th><th scope="col" class="right">Total</th><th scope="col">Estado</th></tr></thead>
           <tbody>
             @for (p of purchases()?.items ?? []; track p.id) {
               <tr class="clickable" [routerLink]="['/store/purchases', p.id]">
@@ -61,7 +61,7 @@
     @case ('cycles') {
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Período</th><th>Corte</th><th>Pago</th><th class="right">Total</th><th>Estado</th><th></th></tr></thead>
+          <thead><tr><th scope="col">Período</th><th scope="col">Corte</th><th scope="col">Pago</th><th scope="col" class="right">Total</th><th scope="col">Estado</th><th scope="col"></th></tr></thead>
           <tbody>
             @for (c of cycles()?.items ?? []; track c.id) {
               <tr>
@@ -78,7 +78,7 @@
     @case ('payments') {
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Fecha</th><th>Tipo</th><th class="right">Capital</th><th class="right">Interés</th><th class="right">Mora</th><th class="right">Total</th></tr></thead>
+          <thead><tr><th scope="col">Fecha</th><th scope="col">Tipo</th><th scope="col" class="right">Capital</th><th scope="col" class="right">Interés</th><th scope="col" class="right">Mora</th><th scope="col" class="right">Total</th></tr></thead>
           <tbody>
             @for (p of payments()?.items ?? []; track p.id) {
               <tr><td>{{ p.paid_on | fecha }}</td><td>{{ p.kind | label }}</td><td class="num">{{ p.principal | soles }}</td>
