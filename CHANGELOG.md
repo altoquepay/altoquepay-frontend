@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Stores**: the store profile requires a TEA above 0 and a maximum of 1 to 20 weekly installments, as backend `2.0.0` does.
+- **Customers**: opening and editing an account require a TEA above 0 and a maximum of 1 to 20 weeks, as backend `2.0.0` does.
 - **Stores, Customers and Regulation**: the store profile and the customer forms require the late rate to be higher than the TEA, as the API now does, instead of checking it against the BCRP late cap. The BCRP caps page and the store profile no longer show a late cap.
 - **Layout**: every page fits phones, tablets and laptops. Grids, lists and form rows shrink with the screen, wide tables scroll inside their card, on phones figures go two per row and the main action of a form stays at the bottom of the screen.
 - **Architecture**: each bounded context is split into `domain`, `infrastructure` and `presentation` layers and declares its own routes; `core/` moved into the `iam` and `shared` contexts. The README describes the layers.

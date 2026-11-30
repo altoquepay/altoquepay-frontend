@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { lateTeaProblem } from '../../../../shared/presentation/validators/rates';
+import { lateTeaProblem, teaProblem } from '../../../../shared/presentation/validators/rates';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -71,6 +71,15 @@ export class CustomerNewPage implements OnInit {
     }
     if (this.m.cutoff_day && this.m.payment_day && this.m.payment_day <= this.m.cutoff_day) {
       this.error.set('El día de pago debe ser posterior al día de corte.');
+      return;
+    }
+    const teaErr = teaProblem(this.m.tea);
+    if (teaErr) {
+      this.error.set(teaErr);
+      return;
+    }
+    if (this.m.max_weeks && (this.m.max_weeks < 1 || this.m.max_weeks > 20)) {
+      this.error.set('Las semanas máximas deben estar entre 1 y 20.');
       return;
     }
     // Lo que se deja vacío toma el valor de la bodega, así que se compara con lo que quedará.

@@ -116,7 +116,7 @@
           </div>
           <div class="form-row two">
             <label class="field">Moneda<input value="Soles (S/)" readonly /></label>
-            <label class="field">Número máximo de cuotas<input name="weeks" type="number" min="1" max="99" [(ngModel)]="f.max_weeks" required /></label>
+            <label class="field">Número máximo de cuotas <small>de 1 a 20</small><input name="weeks" type="number" min="1" max="20" [(ngModel)]="f.max_weeks" required /></label>
           </div>
           <div class="actions" style="justify-content: space-between">
             <a [routerLink]="['/store/customers', c.id]">Ver compras y pagos →</a>
