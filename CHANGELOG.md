@@ -7,10 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Requires the backend API with the course French installment (after `2.0.0`).
-
 ### Changed
-- **Credit**: the `TOO_MANY_INSTALLMENTS` error, which replaces `INSTALLMENTS_CANNOT_BE_EQUAL`, says in Spanish to choose fewer installments. The help page explains that each weekly installment is worked out over the balance left, so two may differ by a cent and they go up after a grace week.
+- **Credit**: *Monto financiado* in the new sale summary and the purchase detail is what was bought, also with grace weeks. The grace interest shows in *Interés estimado*, as the API now counts it, so amount plus interest is the total.
+- **Support**: the help page says that weekly installments are even and go up after a grace week.
 
 ## [1.0.0] - 2026-11-30
 

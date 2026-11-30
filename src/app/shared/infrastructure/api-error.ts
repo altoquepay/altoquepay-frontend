@@ -24,6 +24,7 @@ const MESSAGES: Record<string, string> = {
   DUPLICATE_PRODUCT: 'Cada producto va en un solo ítem.',
   EMAIL_TAKEN: 'El email ya está registrado.',
   IMAGE_TOO_LARGE: 'La imagen debe pesar como máximo 2 MB.',
+  INSTALLMENTS_CANNOT_BE_EQUAL: 'Con este monto no salen cuotas iguales. Elige menos cuotas.',
   INSTALLMENT_OUT_OF_ORDER: 'Primero hay que pagar una cuota anterior de esta compra.',
   INVALID_ACCESS_CODE: 'El código de acceso no es válido o ya venció. Pide uno nuevo a la bodega.',
   INVALID_AMOUNT: 'El monto debe ser un número no negativo dentro del rango permitido.',
@@ -72,7 +73,6 @@ const MESSAGES: Record<string, string> = {
   STORE_NOT_TRUSTED:
     'Esta bodega no puede restaurar tu acceso. Pide el código en una bodega que ya ves en tu portal o contacta a soporte de AlToque Pay.',
   TEA_NOT_ABOVE_ZERO: 'La TEA debe ser mayor que 0.',
-  TOO_MANY_INSTALLMENTS: 'Con este monto la deuda se paga antes de la última cuota. Elige menos cuotas.',
   UNSUPPORTED_IMAGE_TYPE: 'La imagen debe ser JPEG, PNG o WebP.',
   USERNAME_TAKEN: 'Ya existe un usuario con ese DNI.',
   USER_INACTIVE: 'Este usuario fue desactivado.',

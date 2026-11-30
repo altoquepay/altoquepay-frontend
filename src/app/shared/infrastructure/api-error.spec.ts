@@ -103,9 +103,9 @@ describe('parseError for backend 2.0.0', () => {
     expect(fail('INVALID_MAX_WEEKS', 'max_weeks').message).toBe('Las semanas máximas deben estar entre 1 y 20.');
   });
 
-  it('suggests fewer installments when the debt is paid off before the last one', () => {
-    expect(fail('TOO_MANY_INSTALLMENTS', 'installments_count').message).toBe(
-      'Con este monto la deuda se paga antes de la última cuota. Elige menos cuotas.',
+  it('suggests fewer installments when none is equal', () => {
+    expect(fail('INSTALLMENTS_CANNOT_BE_EQUAL', 'installments_count').message).toBe(
+      'Con este monto no salen cuotas iguales. Elige menos cuotas.',
     );
   });
 
