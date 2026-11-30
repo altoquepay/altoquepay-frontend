@@ -7,8 +7,20 @@ const productForm = () =>
 export const catalogStoreRoutes: Routes = [
   {
     path: 'products',
-    loadComponent: () => import('./views/product-list/product-list.page').then((m) => m.ProductListPage),
+    title: 'Productos',
+    loadComponent: () =>
+      import('./views/product-list/product-list.page').then((m) => m.ProductListPage),
   },
-  { path: 'products/new', loadComponent: productForm },
-  { path: 'products/:id', loadComponent: productForm },
+  {
+    path: 'products/new',
+    title: 'Nuevo producto',
+    data: { parent: { label: 'Productos', link: '/store/products' } },
+    loadComponent: productForm,
+  },
+  {
+    path: 'products/:id',
+    title: 'Detalle del producto',
+    data: { parent: { label: 'Productos', link: '/store/products' } },
+    loadComponent: productForm,
+  },
 ];

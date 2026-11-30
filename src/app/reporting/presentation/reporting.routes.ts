@@ -4,10 +4,12 @@ import { Routes } from '@angular/router';
 export const reportingStoreRoutes: Routes = [
   {
     path: 'dashboard',
+    title: 'Panel principal',
     loadComponent: () => import('./views/dashboard/dashboard.page').then((m) => m.DashboardPage),
   },
   {
     path: 'reports',
+    title: 'Reporte del período',
     loadComponent: () =>
       import('./views/report-summary/report-summary.page').then((m) => m.ReportSummaryPage),
   },
@@ -17,10 +19,15 @@ export const reportingStoreRoutes: Routes = [
 export const reportingPortalRoutes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./views/portal-home/portal-home.page').then((m) => m.PortalHomePage),
+    title: 'Mis bodegas',
+    loadComponent: () =>
+      import('./views/portal-home/portal-home.page').then((m) => m.PortalHomePage),
   },
   {
     path: 'stores/:storeId',
-    loadComponent: () => import('./views/portal-store/portal-store.page').then((m) => m.PortalStorePage),
+    title: 'Mi cuenta en la bodega',
+    data: { parent: { label: 'Mis bodegas', link: '/portal' } },
+    loadComponent: () =>
+      import('./views/portal-store/portal-store.page').then((m) => m.PortalStorePage),
   },
 ];

@@ -243,6 +243,10 @@
   padding: 28px 30px 48px;
   width: 100%;
   max-width: 1320px;
+
+  &:focus {
+    outline: none;
+  }
 }
 
 @media (max-width: 960px) {

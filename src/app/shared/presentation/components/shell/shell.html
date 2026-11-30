@@ -1,3 +1,4 @@
+<a class="skip-link" href="#contenido" (click)="skipToContent($event)">Saltar al contenido</a>
 <div class="shell" [class.open]="menuOpen()">
   <aside class="sidebar" aria-label="Menú principal">
     <a class="sidebar-brand" [routerLink]="nav()[0]?.path ?? '/'" (click)="closeMenus()">
@@ -60,7 +61,15 @@
         </div>
       </div>
     </header>
-    <main class="content" (click)="userMenuOpen.set(false)">
+    <main class="content" id="contenido" tabindex="-1" (click)="userMenuOpen.set(false)">
+      @if (where()?.parent; as parent) {
+        <nav class="crumbs" aria-label="Estás en">
+          <ol>
+            <li><a [routerLink]="parent.link">{{ parent.label }}</a></li>
+            <li aria-current="page">{{ where()!.title }}</li>
+          </ol>
+        </nav>
+      }
       <router-outlet />
     </main>
   </div>

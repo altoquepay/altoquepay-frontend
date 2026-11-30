@@ -8,6 +8,7 @@ import { ReportingService } from '../../../../reporting/infrastructure/reporting
 import { Icon } from '../icon/icon';
 import { LabelPipe } from '../../pipes/label.pipe';
 import { StoresService } from '../../../../stores/infrastructure/stores.service';
+import { PageTitleStrategy } from '../../utils/page-title-strategy';
 
 interface NavItem {
   path: string;
@@ -60,6 +61,15 @@ export class Shell implements OnInit {
   private readonly router = inject(Router);
   private readonly storesApi = inject(StoresService);
   private readonly reportingApi = inject(ReportingService);
+  /** Dónde está el usuario, para las migas de pan de los detalles y formularios. */
+  protected readonly where = inject(PageTitleStrategy).location;
+
+  /** Lleva el foco al contenido sin pasar por el menú (para teclado y lectores de pantalla). */
+  skipToContent(event: Event): void {
+    event.preventDefault();
+    document.getElementById('contenido')?.focus();
+  }
+
 
   menuOpen = signal(false);
   userMenuOpen = signal(false);

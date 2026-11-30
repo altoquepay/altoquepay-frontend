@@ -5,6 +5,7 @@ import { guestGuard } from '../../iam/infrastructure/auth.guard';
 export const storesPublicRoutes: Routes = [
   {
     path: 'register',
+    title: 'Registrar bodega',
     canActivate: [guestGuard],
     loadComponent: () =>
       import('./views/register-store/register-store.page').then((m) => m.RegisterStorePage),
@@ -15,6 +16,7 @@ export const storesPublicRoutes: Routes = [
 export const storesStoreRoutes: Routes = [
   {
     path: 'profile',
+    title: 'Perfil del negocio',
     loadComponent: () =>
       import('./views/store-profile/store-profile.page').then((m) => m.StoreProfilePage),
   },
@@ -24,6 +26,8 @@ export const storesStoreRoutes: Routes = [
 export const storesAdminRoutes: Routes = [
   {
     path: 'stores',
-    loadComponent: () => import('./views/admin-stores/admin-stores.page').then((m) => m.AdminStoresPage),
+    title: 'Bodegas',
+    loadComponent: () =>
+      import('./views/admin-stores/admin-stores.page').then((m) => m.AdminStoresPage),
   },
 ];

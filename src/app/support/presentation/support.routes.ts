@@ -4,6 +4,7 @@ import { Routes } from '@angular/router';
 export const supportRoutes: Routes = [
   {
     path: 'help',
+    title: 'Ayuda y soporte',
     loadComponent: () => import('./views/help/help.page').then((m) => m.HelpPage),
   },
 ];

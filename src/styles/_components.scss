@@ -1110,3 +1110,53 @@ table.schedule {
     white-space: nowrap;
   }
 }
+
+/* Migas de pan: de qué pantalla viene un detalle o un formulario. */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86rem;
+  color: var(--muted);
+
+  li + li::before {
+    content: '›';
+    margin-right: 6px;
+  }
+
+  a {
+    color: var(--brand-text);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  [aria-current] {
+    color: var(--ink-2);
+  }
+}
+
+/* Saltar al contenido: oculto hasta que el teclado llega a él. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  transform: translateY(-160%);
+
+  &:focus {
+    transform: none;
+  }
+}
