@@ -69,27 +69,35 @@ Every signed-in user can change their password and open *Ayuda y soporte* from t
 
 The UI follows the team mockups: a dark sidebar with the logo, white cards on a light background and the teal brand color (`#1AC2AE`). The design tokens live in `src/styles/_tokens.scss`, and the shared styles in the other partials of `src/styles/`. Icons are drawn by the `Icon` component (`<app-icon name="users" />`). The logo in `public/images/logo.png` was cut out of the mockups; replace it with the original file for a sharper image.
 
+The layout adapts from 320 px phones to wide screens. Below 960 px the sidebar becomes a drawer behind the menu button; below 760 px the grids stack and figures go two per row; below 640 px cards tighten, filters take the whole row and the main action of a form (*Registrar compra*, *Registrar pago*) stays fixed at the bottom of the screen. Wide tables scroll inside their card instead of widening the page.
+
 ## Project structure
 
-The `src/app` folders follow the bounded contexts of the backend:
+The `src/app` folders follow the bounded contexts of the backend, and each context is split in layers:
 
 ```text
 src/app/
-  core/          errors (API error codes in Spanish), guards and the auth interceptor
-  shared/        components (icon, pager, badge, error alert, toasts, schedule table), pipes, models, services and utils
-  layout/        shell with the side menu for each role
-  iam/           sign in, passwords and access codes; AuthService
+  iam/           sign in, passwords and access codes; guards and the auth interceptor
   stores/        store registration, profile and administration
   customers/     customer accounts, access codes and trusted store
   catalog/       products and their images
-  credit/        credit purchases and weekly installments
+  credit/        credit purchases, weekly installments and the payment plan rules
   billing/       cycles, account statements and payments
   reporting/     dashboard, period report and customer portal
   regulation/    BCRP rate caps
   support/       help and support page
+  shared/        what every context uses (see below)
 ```
 
-Each context has `model/` (API resources), `services/` (one service per API area) and `pages/` (routed screens: `name.page.ts`, `name.page.html`, `name.page.scss`). Routes are lazy loaded from `app.routes.ts`.
+| Layer | Holds |
+| --- | --- |
+| `domain/model/` | The resources the API answers and the business rules that need no HTTP, such as `credit/domain/model/payment-plan.ts` |
+| `infrastructure/` | The services that call the API (one per API area); in `iam/`, also the guards and the auth interceptor |
+| `presentation/views/` | The routed screens: `name.page.ts`, `name.page.html`, `name.page.scss` |
+| `presentation/components/` | The pieces a context reuses in its own screens |
+| `presentation/<context>.routes.ts` | The routes of the context, lazy loaded |
+
+`app.routes.ts` only puts each context's routes inside its panel (public, `store`, `portal` and `admin`) and guards each panel by role. `shared/` keeps the same layers: `domain/model/` (page of results), `application/` (toasts), `infrastructure/` (API error codes in Spanish, query params, health check) and `presentation/` (`components/` such as the shell, icon, pager, badge and schedule table, plus `pipes/`, `validators/` and `utils/`).
 
 ## API
 
@@ -107,7 +115,7 @@ To run the frontend locally against the team server, use `npx ng serve --configu
 
 - Angular 22 (standalone components, signals, zoneless change detection, SCSS, routing)
 - Template-driven forms and `HttpClient` with a functional interceptor
-- Vitest for unit tests
+- Vitest for unit tests and Playwright for the responsive check
 - TypeScript
 - npm
 
@@ -127,6 +135,16 @@ The app is served at `http://localhost:4200/` and reloads on file changes.
 | `npm start`     | Start the development server |
 | `npm run build` | Create a production build    |
 | `npm test`      | Run the unit tests           |
+
+### Responsive check
+
+`tests/responsive.mjs` opens every page at 320 to 1440 px with Playwright and reports anything that overflows the screen. It uses the Chrome or Edge already installed, so Playwright downloads no browser. With the app and the backend running, sign in as a store administrator through these variables:
+
+```bash
+STORE_EMAIL=admin@mi-bodega.pe STORE_PASSWORD=... node tests/responsive.mjs
+```
+
+`WIDTHS=375,768` limits the widths, `BROWSER_CHANNEL=msedge` uses Edge and `SCREENSHOTS=1` saves a screenshot of each page in `test-results/responsive/`. Without the variables it checks only the public pages.
 
 ## Deployment
 

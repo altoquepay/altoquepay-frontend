@@ -1,0 +1,62 @@
+<div class="page-head">
+  <div><h1>Cuotas semanales</h1><p>Ordenadas por fecha de vencimiento. Se pagan en orden dentro de cada compra.</p></div>
+</div>
+<div class="list-toolbar">
+  <app-filter-chips label="Estado de la cuota" [options]="options()" [value]="status()" (valueChange)="setStatus($event)" />
+  <label class="field">Vence hasta
+    <span class="clearable">
+      <input name="due" type="date" [ngModel]="dueBefore()" (ngModelChange)="setDueBefore($event ?? '')" />
+      @if (dueBefore()) {
+        <button type="button" class="icon-btn" aria-label="Quitar la fecha" (click)="setDueBefore('')"><app-icon name="x" [size]="16" /></button>
+      }
+    </span>
+  </label>
+</div>
+<app-error [message]="error()" [retryable]="true" (retry)="refresh()" />
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Vence</th><th scope="col">Compra</th><th scope="col">Cuenta</th><th scope="col">N°</th><th scope="col" class="right">Interés</th><th scope="col" class="right">Amortización</th><th scope="col" class="right">Cuota</th><th scope="col">Estado</th><th scope="col"></th></tr></thead>
+    <tbody>
+      @for (i of data()?.items ?? []; track $index) {
+        <tr>
+          <td>{{ i.due_date | fecha }}</td>
+          <td><a [routerLink]="['/store/purchases', i.purchase_id]">#{{ i.purchase_id }}</a></td>
+          <td><a [routerLink]="['/store/customers', i.customer_id]">#{{ i.customer_id }}</a></td>
+          <td>{{ i.number }}</td>
+          <td class="num">{{ i.interest | soles }}</td><td class="num">{{ i.amortization | soles }}</td>
+          <td class="num"><strong>{{ i.amount | soles }}</strong></td>
+          <td><app-badge [value]="i.status" /></td>
+          <td class="right">
+            @if (i.id && (i.status === 'PENDING' || i.status === 'OVERDUE')) {
+              <a class="btn sm" routerLink="/store/payments/new"
+                 [queryParams]="{ kind: i.status === 'OVERDUE' || i.due_date <= today ? 'INSTALLMENT' : 'INSTALLMENT_ADVANCE', installment_id: i.id }">
+                {{ i.status === 'OVERDUE' || i.due_date <= today ? 'Cobrar' : 'Adelantar' }}</a>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="9" class="empty">
+          @if (loading()) { Cargando… }
+          @else if (error()) { No se pudieron cargar las cuotas. }
+          @else if (dueBefore()) {
+            <app-empty-state icon="calendar" title="Ninguna cuota de este estado vence hasta esa fecha">
+              <button type="button" class="btn sm outline" (click)="setDueBefore('')">Quitar la fecha</button>
+            </app-empty-state>
+          } @else if (status() === 'OVERDUE') {
+            <app-empty-state tone="positive" title="No hay cuotas vencidas" message="Tus clientes están al día con sus cuotas semanales." />
+          } @else if (status() === 'PENDING' || status() === '') {
+            <app-empty-state icon="calendar" title="No hay cuotas por cobrar"
+                             message="Las cuotas aparecen aquí cuando registras una venta con pago semanal.">
+              <a class="btn sm" routerLink="/store/purchases/new">Nueva venta</a>
+            </app-empty-state>
+          } @else {
+            <app-empty-state icon="calendar" title="No hay cuotas en este estado">
+              <button type="button" class="btn sm outline" (click)="setStatus('PENDING')">Ver pendientes</button>
+            </app-empty-state>
+          }
+        </td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (data(); as d) { <app-pager [page]="d.page" [size]="d.size" [total]="d.total" (pageChange)="load($event)" /> }

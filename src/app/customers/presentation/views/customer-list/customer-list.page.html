@@ -1,0 +1,134 @@
+<div class="page-head">
+  <div>
+    <h1>Gestión de clientes y condiciones de crédito</h1>
+    <p>Administra tus clientes, define sus condiciones de crédito y mantén el control de tu negocio.</p>
+  </div>
+</div>
+
+@if (stats(); as s) {
+  <div class="grid cols-3" style="margin-bottom: 18px">
+    <div class="stat">
+      <span class="chip-icon"><app-icon name="users" /></span>
+      <div><div class="label">Clientes activos</div><div class="value">{{ s.active_customers }}</div></div>
+    </div>
+    <div class="stat">
+      <span class="chip-icon green"><app-icon name="dollar" /></span>
+      <div><div class="label">Saldo por cobrar</div><div class="value">{{ s.outstanding_principal | soles }}</div></div>
+    </div>
+    <div class="stat">
+      <span class="chip-icon blue"><app-icon name="calendar" /></span>
+      <div><div class="label">Pagos próximos (7 días)</div><div class="value">{{ upcomingTotal(s) | soles }}</div>
+        <div class="sub">{{ s.upcoming.length }} vencimientos</div></div>
+    </div>
+  </div>
+}
+
+<div class="grid list-detail">
+  <section class="card">
+    <div class="card-head">
+      <h2 style="font-size: 1.25rem">Clientes</h2>
+      <a class="btn" routerLink="/store/customers/new"><app-icon name="plus" [size]="18" /> Nuevo cliente</a>
+    </div>
+    <div class="list-toolbar">
+      <app-filter-chips label="Estado del cliente" [options]="options()" [value]="status()" (valueChange)="setStatus($event)" />
+      <app-search-box placeholder="Buscar por nombre o DNI…" label="Buscar cliente" [value]="search()" (search)="setSearch($event)" />
+    </div>
+    <app-error [message]="error()" [retryable]="true" (retry)="refresh()" />
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Cliente</th><th scope="col">Documento</th><th scope="col" class="right">Línea de crédito</th><th scope="col">Estado</th><th scope="col"></th></tr></thead>
+        <tbody>
+          @for (c of data()?.items ?? []; track c.id) {
+            <tr class="clickable" [class.selected]="selected()?.id === c.id" (click)="select(c)">
+              <td>
+                <div class="cell-person">
+                  <span class="avatar">{{ initials(c.first_names + ' ' + c.last_names) }}</span>
+                  <div><strong>{{ c.first_names }} {{ c.last_names }}</strong>
+                    <small>{{ c.phone || (c.portal_linked ? 'Portal activo' : 'Sin canjear código') }}</small></div>
+                </div>
+              </td>
+              <td class="mono">{{ c.dni }}</td>
+              <td class="num">{{ c.credit_limit | soles }}</td>
+              <td><app-badge [value]="c.status" /></td>
+              <td class="right muted"><app-icon name="chevron-right" [size]="16" /></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="empty">
+              @if (loading()) { Cargando… }
+              @else if (error()) { No se pudieron cargar los clientes. }
+              @else if (search() || status()) {
+                <app-empty-state icon="search" title="Ningún cliente coincide con los filtros"
+                                 [message]="search() ? 'Revisa el nombre o el DNI que buscaste.' : null">
+                  <button type="button" class="btn sm outline" (click)="clearFilters()">Limpiar filtros</button>
+                </app-empty-state>
+              } @else {
+                <app-empty-state icon="users" title="Aún no tienes clientes"
+                                 message="Abre la cuenta de un cliente para venderle al crédito.">
+                  <a class="btn sm" routerLink="/store/customers/new">Nuevo cliente</a>
+                </app-empty-state>
+              }
+            </td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (data(); as d) {
+      <app-pager [page]="d.page" [size]="d.size" [total]="d.total" noun="clientes" (pageChange)="load($event)" />
+    }
+  </section>
+
+  <section class="card">
+    <h2 style="margin-bottom: 16px">Condiciones de crédito del cliente</h2>
+    @if (selected(); as c) {
+      <div class="person-head">
+        <span class="avatar lg">{{ initials(c.first_names + ' ' + c.last_names) }}</span>
+        <div>
+          <strong>{{ c.first_names }} {{ c.last_names }}</strong> <app-badge [value]="c.status" />
+          <div class="muted small">DNI {{ c.dni }}</div>
+        </div>
+        <div class="since"><small>Cliente desde</small><strong>{{ c.created_at | fecha }}</strong></div>
+      </div>
+      @if (form; as f) {
+        <form class="form" (ngSubmit)="save()" #ff="ngForm">
+          <app-error [message]="formError()" />
+          <div class="form-row two">
+            <label class="field">Nombres<input name="first" [(ngModel)]="f.first_names" required maxlength="100" /></label>
+            <label class="field">Apellidos<input name="last" [(ngModel)]="f.last_names" required maxlength="100" /></label>
+          </div>
+          <div class="form-row two">
+            <label class="field">Teléfono
+              <span class="input-icon"><app-icon name="phone" [size]="17" /><input name="phone" type="tel" inputmode="tel" [(ngModel)]="f.phone" #phoneCtl="ngModel" maxlength="20" required [pattern]="phonePattern" placeholder="987 654 321" /></span>
+              @if (phoneCtl.invalid && (phoneCtl.dirty || phoneCtl.touched)) { <span class="hint bad">{{ phoneProblem(f.phone) }}</span> }</label>
+            <label class="field">Línea de crédito
+              <span class="input-icon"><app-icon name="wallet" [size]="17" /><input name="limit" inputmode="decimal" [(ngModel)]="f.credit_limit" required pattern="^\d+(\.\d{1,2})?$" /></span></label>
+          </div>
+          <div class="form-row two">
+            <label class="field">Día de corte <span class="opt">(1 a 25)</span>
+              <span class="input-icon"><app-icon name="calendar" [size]="17" /><input name="cutoff" type="number" min="1" max="25" [(ngModel)]="f.cutoff_day" required /></span></label>
+            <label class="field">Día de pago
+              <span class="input-icon"><app-icon name="calendar" [size]="17" /><input name="payday" type="number" min="2" max="28" [(ngModel)]="f.payment_day" required /></span></label>
+          </div>
+          <div class="form-row two">
+            <label class="field">TEA
+              <span class="input-icon has-suffix"><app-icon name="percent" [size]="17" /><input name="tea" inputmode="decimal" [(ngModel)]="f.tea" required pattern="^\d+(\.\d{1,7})?$" /><span class="suffix">%</span></span></label>
+            <label class="field">TEA moratoria
+              <span class="input-icon has-suffix"><app-icon name="percent" [size]="17" /><input name="late" inputmode="decimal" [(ngModel)]="f.late_tea" required pattern="^\d+(\.\d{1,7})?$" /><span class="suffix">%</span></span></label>
+          </div>
+          <div class="form-row two">
+            <label class="field">Moneda<input value="Soles (S/)" readonly /></label>
+            <label class="field">Número máximo de cuotas<input name="weeks" type="number" min="1" max="99" [(ngModel)]="f.max_weeks" required /></label>
+          </div>
+          <div class="actions" style="justify-content: space-between">
+            <a [routerLink]="['/store/customers', c.id]">Ver compras y pagos →</a>
+            <div class="actions">
+              <button type="button" class="btn outline" (click)="cancel()">Cancelar</button>
+              <button class="btn" [disabled]="saving() || ff.invalid"><app-icon name="save" [size]="18" /> Guardar cambios</button>
+            </div>
+          </div>
+        </form>
+      }
+    } @else {
+      <div class="empty-state">Elige un cliente de la lista para ver y editar sus condiciones.</div>
+    }
+  </section>
+</div>
