@@ -76,7 +76,7 @@
         } @else {
           <p class="small text-bad" style="margin: -6px 0 0">No hay un tope BCRP vigente; pide a soporte que lo registre.</p>
         }
-        <label class="field">Número máximo de cuotas semanales <small>de 1 a 20</small> <span class="req">*</span>
+        <label class="field">Número máximo de cuotas semanales <span class="req">*</span> <small>de 1 a 20</small>
           <span class="input-icon"><app-icon name="box" [size]="17" />
             <input name="weeks" type="number" min="1" max="20" [(ngModel)]="m.default_max_weeks" required /></span></label>
         <button class="btn block" [disabled]="saving() !== null || fp.invalid">

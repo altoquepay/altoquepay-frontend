@@ -174,6 +174,9 @@
     @if (simulating()) { <span class="muted small">Calculando…</span> }
   </div>
   <app-error [message]="error()" />
+  @if (accountNeedsTea() && customer(); as c) {
+    <p class="small"><a [routerLink]="['/store/customers', c.id]" [queryParams]="{ tab: 'edit' }">Editar la TEA de la cuenta</a></p>
+  }
   @let s = sim();
   <div class="summary-bar">
     <div><span class="chip-icon sm"><app-icon name="cart" [size]="17" /></span>

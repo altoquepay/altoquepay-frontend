@@ -1,6 +1,7 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { Product } from '../../../../catalog/domain/model/product';
 import { ProductsService } from '../../../../catalog/infrastructure/products.service';
 import { CustomerAccount } from '../../../../customers/domain/model/customer';
@@ -95,5 +96,29 @@ describe('PurchaseNewPage', () => {
     expect(page.term()).toBe(2);
     expect(page.graceWeeks()).toEqual([]);
     expect(page.installments()).toBe(2);
+  });
+
+  function teaRejected(field: string | null) {
+    return throwError(() => new HttpErrorResponse({ status: 422, error: { code: 'TEA_NOT_ABOVE_ZERO', message: 'x', field, details: null } }));
+  }
+
+  it('links to the account when its TEA of 0 blocks the purchase', () => {
+    const { page, simulatePurchase } = create();
+    simulatePurchase.mockReturnValue(teaRejected(null));
+
+    page.simulate();
+
+    expect(page.accountNeedsTea()).toBe(true);
+    page.pickCustomer(account);
+    expect(page.accountNeedsTea()).toBe(false);
+  });
+
+  it('does not link to the account when the TEA error is about a field', () => {
+    const { page, simulatePurchase } = create();
+    simulatePurchase.mockReturnValue(teaRejected('tea'));
+
+    page.simulate();
+
+    expect(page.accountNeedsTea()).toBe(false);
   });
 });

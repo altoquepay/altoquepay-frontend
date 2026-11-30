@@ -77,6 +77,8 @@ export class PurchaseNewPage implements OnInit {
   simulating = signal(false);
   busy = signal(false);
   error = signal<string | null>(null);
+  /** La cuenta se guardó con TEA 0 antes del backend 2.0.0: hay que editarla antes de venderle. */
+  accountNeedsTea = signal(false);
   private simulate$ = new Subject<void>();
 
   ngOnInit(): void {
@@ -166,6 +168,7 @@ export class PurchaseNewPage implements OnInit {
   changed(): void {
     this.sim.set(null);
     this.error.set(null);
+    this.accountNeedsTea.set(false);
     if (this.canSimulate()) this.simulate$.next();
   }
 
@@ -195,7 +198,7 @@ export class PurchaseNewPage implements OnInit {
       },
       error: (e) => {
         this.simulating.set(false);
-        this.error.set(parseError(e).message);
+        this.showError(e);
       },
     });
   }
@@ -203,6 +206,7 @@ export class PurchaseNewPage implements OnInit {
   register(): void {
     this.busy.set(true);
     this.error.set(null);
+    this.accountNeedsTea.set(false);
     this.purchasesApi.registerPurchase(this.body()).subscribe({
       next: (p) => {
         this.toast.show(`Compra #${p.id} registrada por S/ ${p.total}.`);
@@ -211,8 +215,14 @@ export class PurchaseNewPage implements OnInit {
       error: (e) => {
         this.busy.set(false);
         this.sim.set(null);
-        this.error.set(parseError(e).message);
+        this.showError(e);
       },
     });
+  }
+
+  private showError(e: unknown): void {
+    const p = parseError(e);
+    this.error.set(p.message);
+    this.accountNeedsTea.set(p.code === 'TEA_NOT_ABOVE_ZERO' && !p.field);
   }
 }
