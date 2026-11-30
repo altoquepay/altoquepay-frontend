@@ -56,4 +56,24 @@ describe('SearchBox', () => {
     expect(fixture.componentInstance.value()).toBe('');
     expect(clear()).toBeNull();
   });
+
+  it('jumps to the search when the user presses / outside a field', () => {
+    const { input } = render();
+
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true }));
+
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('lets the user type / inside another field', () => {
+    const { input } = render();
+    const other = document.body.appendChild(document.createElement('input'));
+    other.focus();
+
+    other.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true }));
+
+    expect(document.activeElement).toBe(other);
+    expect(document.activeElement).not.toBe(input);
+    other.remove();
+  });
 });
