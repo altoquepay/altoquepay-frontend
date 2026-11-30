@@ -1,0 +1,44 @@
+<div class="page-head">
+  <div><h1>Productos</h1><p>Catálogo de la bodega, ordenado por código.</p></div>
+  <a class="btn" routerLink="/store/products/new">＋ Nuevo producto</a>
+</div>
+<div class="list-toolbar">
+  <app-filter-chips label="Estado del producto" [options]="options()" [value]="active()" (valueChange)="setActive($event)" />
+  <app-search-box placeholder="Buscar por código o descripción" label="Buscar producto" [value]="search()" (search)="setSearch($event)" />
+</div>
+<app-error [message]="error()" [retryable]="true" (retry)="refresh()" />
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col"></th><th scope="col">Código</th><th scope="col">Descripción</th><th scope="col">Marca</th><th scope="col">Categoría</th><th scope="col">Unidad</th><th scope="col" class="right">Contado</th><th scope="col" class="right">Lista</th><th scope="col">Estado</th></tr></thead>
+    <tbody>
+      @for (p of data()?.items ?? []; track p.id) {
+        <tr class="clickable" (click)="router.navigate(['/store/products', p.id])">
+          <td>
+            @if (productsApi.imageUrl(p.image_url); as src) { <img class="product-thumb" [src]="src" alt="" /> }
+            @else { <span class="product-thumb"></span> }
+          </td>
+          <td class="mono">{{ p.code }}</td><td>{{ p.description }}</td><td>{{ p.brand }}</td><td>{{ p.category }}</td><td>{{ p.unit }}</td>
+          <td class="num">{{ p.cash_price | soles }}</td><td class="num">{{ p.list_price | soles }}</td>
+          <td><app-badge [value]="p.is_active ? 'ACTIVE' : 'INACTIVE'" /></td>
+        </tr>
+      } @empty {
+        <tr><td colspan="9" class="empty">
+          @if (loading()) { Cargando… }
+          @else if (error()) { No se pudieron cargar los productos. }
+          @else if (search() || active()) {
+            <app-empty-state icon="search" title="Ningún producto coincide con los filtros"
+                             [message]="search() ? 'Revisa el código o la descripción que buscaste.' : null">
+              <button type="button" class="btn sm outline" (click)="clearFilters()">Limpiar filtros</button>
+            </app-empty-state>
+          } @else {
+            <app-empty-state icon="box" title="Aún no tienes productos"
+                             message="Registra los productos que vendes para armar las ventas al crédito.">
+              <a class="btn sm" routerLink="/store/products/new">Nuevo producto</a>
+            </app-empty-state>
+          }
+        </td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (data(); as d) { <app-pager [page]="d.page" [size]="d.size" [total]="d.total" (pageChange)="load($event)" /> }

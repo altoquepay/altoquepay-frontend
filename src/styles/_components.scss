@@ -105,6 +105,127 @@
   }
 }
 
+// ---------- Barra de una lista: chips de filtro a la izquierda, búsqueda o fecha a la derecha ----------
+.list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+
+  > app-filter-chips {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .field {
+    margin: 0;
+  }
+
+  // Several fields side by side (dates, account): they wrap and share the row on a phone.
+  .range {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+
+    .field {
+      flex: 1 1 140px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    > * {
+      flex: 1 1 100%;
+    }
+
+    .range .btn {
+      flex: 1 1 100%;
+    }
+  }
+}
+
+.stack-sm {
+  display: grid;
+  gap: 8px;
+}
+
+td.empty:has(app-empty-state) {
+  padding: 6px;
+}
+
+// A wide table scrolls sideways on a phone: its empty state stays in the visible part, not in the middle of the table.
+.table-wrap {
+  container-type: inline-size;
+}
+
+td.empty app-empty-state {
+  position: sticky;
+  left: 6px;
+  max-width: calc(100cqw - 12px);
+}
+
+// A field with a small × to clear it.
+.clearable {
+  position: relative;
+  display: block;
+  margin-top: 6px;
+
+  input {
+    padding-right: 42px;
+  }
+
+  .icon-btn {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    color: var(--muted);
+  }
+}
+
+// Banner for what needs attention now, with the action that solves it.
+.action-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: var(--radius);
+  border: 1px solid #f7cfcf;
+  background: var(--bad-soft);
+  color: #a32626;
+
+  .text {
+    flex: 1;
+    min-width: min(240px, 100%);
+
+    strong {
+      display: block;
+    }
+
+    span {
+      font-size: 0.88rem;
+    }
+  }
+
+  &.warn {
+    border-color: #f5ddb5;
+    background: var(--warn-soft);
+    color: #8a520f;
+  }
+
+  @media (max-width: 640px) {
+    .btn {
+      width: 100%;
+    }
+  }
+}
+
 // ---------- Tarjetas ----------
 .card {
   background: var(--surface);
@@ -124,6 +245,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 18px;
 
@@ -216,6 +338,15 @@
 
   &.big .value {
     font-size: 1.9rem;
+  }
+
+  // An amount or a date is read as one piece: "S/ 101.09", never "S/" over "101.09".
+  .value {
+    white-space: nowrap;
+  }
+
+  > div {
+    min-width: 0;
   }
 
   &.tint-blue {
@@ -319,7 +450,7 @@
 // ---------- Listas de definición ----------
 .kv {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0;
   margin: 0;
 
@@ -341,6 +472,8 @@
     text-align: right;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    padding-left: 12px;
   }
 
   dt:nth-last-child(2),
@@ -613,6 +746,19 @@ tfoot td {
   background: var(--info-soft);
   border: 1px solid #d3e8f6;
 
+  // On a phone the badge goes below the text instead of squeezing it.
+  @media (max-width: 640px) {
+    flex-wrap: wrap;
+
+    > div {
+      flex: 1 1 calc(100% - 50px);
+    }
+
+    > .badge {
+      margin-left: 46px;
+    }
+  }
+
   strong {
     display: block;
     font-size: 0.9rem;
@@ -720,6 +866,8 @@ tfoot td {
 
 .segmented {
   display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
   background: #eaf0f5;
   border-radius: 10px;
   padding: 3px;
@@ -734,6 +882,7 @@ tfoot td {
     border-radius: 8px;
     color: var(--muted);
     cursor: pointer;
+    white-space: nowrap;
 
     &.active {
       background: #fff;
@@ -873,4 +1022,141 @@ tfoot td {
   font-weight: 600;
   color: var(--ink-2);
   font-size: 0.88rem;
+}
+
+// Five figures in a row leave little room each: the numbers follow the width of the screen.
+.grid.cols-5 .stat {
+  padding: 16px;
+  gap: 12px;
+
+  .value {
+    font-size: clamp(1.05rem, 1.25vw, 1.4rem);
+  }
+}
+
+// ---------- Celulares ----------
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+    border-radius: var(--radius);
+
+    > .table-wrap {
+      margin: 0 -16px;
+    }
+  }
+
+  .stat {
+    padding: 14px;
+    gap: 10px;
+
+    .value {
+      font-size: 1.2rem;
+    }
+
+    &.big .value {
+      font-size: 1.5rem;
+    }
+  }
+
+  .summary-bar .value {
+    font-size: 1.05rem;
+  }
+
+  // The main action of a form stays at hand while the page scrolls.
+  .actions.footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 0 -16px -40px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--line);
+
+    > .btn {
+      flex: 1;
+    }
+  }
+}
+
+/* Periodo de gracia de cada semana del cronograma: Total (no se paga) o Sin gracia (paga cuota). */
+td.period {
+  font-weight: 600;
+
+  &.total {
+    color: var(--info);
+  }
+
+  &.none {
+    color: var(--ok);
+  }
+}
+
+/* Cronograma: columnas del mismo ancho (salvo N°) para que montos y fechas queden alineados. */
+table.schedule {
+  table-layout: fixed;
+  min-width: 860px;
+
+  th:first-child {
+    width: 56px;
+  }
+
+  th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+
+  td {
+    white-space: nowrap;
+  }
+}
+
+/* Migas de pan: de qué pantalla viene un detalle o un formulario. */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86rem;
+  color: var(--muted);
+
+  li + li::before {
+    content: '›';
+    margin-right: 6px;
+  }
+
+  a {
+    color: var(--brand-text);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  [aria-current] {
+    color: var(--ink-2);
+  }
+}
+
+/* Saltar al contenido: oculto hasta que el teclado llega a él. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  transform: translateY(-160%);
+
+  &:focus {
+    transform: none;
+  }
 }

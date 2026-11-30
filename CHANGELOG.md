@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-30
+
+Requires backend API `2.0.0`: it rejects TEAs of 0, more than 20 weeks and prices below S/ 0.10, which earlier versions of this app still allowed.
+
+### Added
+- **Credit**: a weekly purchase can include weeks of total grace, picked one by one anywhere in the plan except the last week, within the customer's maximum weeks. A grace week has no payment and its interest is added to the balance. When the installments already fill the maximum weeks, the form lowers them to keep the term.
+- **Credit**: the simulated and stored payment plans number grace weeks and installments together from 1, show each grace week in its place and add a *Periodo gracia* column (*Total* or *Sin gracia*). The purchase summary shows the grace weeks instead of grace days.
+- **Catalog, Credit and Customers**: the product, purchase, installment and customer lists filter with chips that show their counts, have a search box that can be cleared and focused with the `/` key, and explain an empty result.
+- **Shared**: an error alert on a list offers *Reintentar* to load it again.
+- **Reporting and Billing**: the dashboard shows a banner with the overdue payments and their amount and a *Cobrar ahora* button, links overdue installments and statements to their filtered lists, and the dashboard, the payments page and the customer portal say when everything is up to date.
+- **Layout**: every page has its own browser tab title (for example *Nueva venta · AlToquePay*), breadcrumbs above the content, and a skip link, shown on keyboard focus, that jumps to the content.
+- **Layout**: the browser tab and home screen icon is the AlToque Pay llama, with a matching theme color on phones.
+- **Testing**: `tests/responsive.mjs` checks with Playwright that the public and store pages do not overflow from 320 to 1440 px; the README explains how to run it.
+- **Core**: Spanish messages for `LATE_TEA_NOT_ABOVE_TEA` and `INVALID_GRACE_WEEKS`, which explains the grace rules.
+- **Core**: Spanish messages for the backend `2.0.0` errors `PRICE_TOO_LOW` (with the field and the minimum the API sends), `TEA_NOT_ABOVE_ZERO` (including a customer account saved with TEA 0 before 2.0.0, which asks to edit the account's TEA first) and `INSTALLMENTS_CANNOT_BE_EQUAL` (which suggests fewer installments), and `INVALID_MAX_WEEKS` now says 1 to 20; `MAX_WEEKS_EXCEEDED` shows the maximum weeks the API sends.
+- **Credit**: when backend `2.0.0` rejects a purchase because the customer's account still has a TEA of 0, *Nueva compra* links to the account's *Editar datos* tab to edit its TEA.
+
+### Changed
+- **Stores, Customers and Regulation**: the store profile and the customer forms require the late rate to be higher than the TEA, as the API now does, instead of checking it against the BCRP late cap. The BCRP caps page and the store profile no longer show a late cap.
+- **Layout**: every page fits phones, tablets and laptops. Grids, lists and form rows shrink with the screen, wide tables scroll inside their card, on phones figures go two per row and the main action of a form stays at the bottom of the screen.
+- **Architecture**: each bounded context is split into `domain`, `infrastructure` and `presentation` layers and declares its own routes; `core/` moved into the `iam` and `shared` contexts. The README describes the layers.
+- **Stores**: the store profile requires a TEA above 0 and a maximum of 1 to 20 weeks, as backend `2.0.0` does.
+- **Customers**: opening and editing an account require a TEA above 0 and a maximum of 1 to 20 weeks, as backend `2.0.0` does.
+- **Catalog**: product prices must be at least S/ 0.10 when a product is created or edited, as backend `2.0.0` does; older products with a lower price still sell.
+
+### Fixed
+- **Layout**: the sign-in card and the payments, statement, product and purchase pages no longer overflow on small screens, the store name no longer runs under the top bar icons and amounts no longer break over two lines.
+- **Shared**: a toast is shown only once while it is on screen, so several `401` answers no longer stack *Tu sesión venció*.
+- **Design system**: text in the muted gray and the status tones, and links, reach WCAG AA contrast; animations stop for users who ask for reduced motion, phone fields use 16 px text and every table header declares its column scope.
+- **Design system**: a grid of cards keeps its space from the card below it, so the summary in *Nueva venta* and the security card in the store profile no longer touch the cards above them.
+
 ## [0.5.0] - 2026-11-27
 
 ### Added

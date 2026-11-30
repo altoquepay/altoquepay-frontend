@@ -1,0 +1,29 @@
+<div class="table-wrap">
+  <table class="schedule">
+    <thead>
+      <tr><th scope="col">N°</th><th scope="col">Vence</th><th scope="col">Periodo gracia</th><th scope="col" class="right">Saldo inicial</th><th scope="col" class="right">Interés</th>
+        <th scope="col" class="right">Amortización</th><th scope="col" class="right">Cuota</th><th scope="col" class="right">Saldo final</th>@if (showStatus()) { <th scope="col">Estado</th> }</tr>
+    </thead>
+    <tbody>
+      @for (r of rows(); track r.date; let n = $index) {
+        @if (r.grace; as g) {
+          <tr>
+            <td>{{ n + 1 }}</td><td>{{ g.end_date | fecha }}</td><td class="period total">Total</td>
+            <td class="num">{{ g.opening_balance | soles }}</td><td class="num">{{ g.interest | soles }}</td>
+            <td class="num">{{ 0 | soles }}</td><td class="num"><strong>{{ 0 | soles }}</strong></td>
+            <td class="num">{{ g.closing_balance | soles }}</td>
+            @if (showStatus()) { <td><app-badge value="GRACE" label="Gracia" tone="info" /></td> }
+          </tr>
+        } @else if (r.installment; as i) {
+          <tr>
+            <td>{{ n + 1 }}</td><td>{{ i.due_date | fecha }}</td><td class="period none">Sin gracia</td>
+            <td class="num">{{ i.opening_balance | soles }}</td><td class="num">{{ i.interest | soles }}</td>
+            <td class="num">{{ i.amortization | soles }}</td><td class="num"><strong>{{ i.amount | soles }}</strong></td>
+            <td class="num">{{ i.closing_balance | soles }}</td>
+            @if (showStatus()) { <td><app-badge [value]="i.status" /></td> }
+          </tr>
+        }
+      } @empty { <tr><td colspan="9" class="empty">Sin cuotas (compra de fecha única).</td></tr> }
+    </tbody>
+  </table>
+</div>
