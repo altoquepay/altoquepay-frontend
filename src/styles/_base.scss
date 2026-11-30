@@ -144,6 +144,12 @@ a {
 }
 
 // ---------- Grillas ----------
+// Una grilla de tarjetas no tiene margen propio: la separa de lo que sigue en la pantalla (otra
+// tarjeta, otra grilla, la tabla del cronograma) el mismo espacio que hay entre sus tarjetas.
+.grid:not(.card .grid) + :is(.card, .grid, app-schedule-table) {
+  margin-top: 18px;
+}
+
 .grid {
   display: grid;
   gap: 18px;
