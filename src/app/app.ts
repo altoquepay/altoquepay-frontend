@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Toasts } from './shared/components/toasts/toasts';
+import { Toasts } from './shared/presentation/components/toasts/toasts';
 
 @Component({
   imports: [RouterOutlet, Toasts],
