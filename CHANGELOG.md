@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **Credit**: a weekly purchase can include weeks of total grace, picked one by one anywhere in the plan except the last week, within the customer's maximum weeks. A grace week has no payment and its interest is added to the balance. The form sends `grace_weeks`, and when the installments already fill the maximum weeks it lowers them to keep the term.
+- **Credit**: a weekly purchase can include weeks of total grace, picked one by one anywhere in the plan except the last week, within the customer's maximum weeks. A grace week has no payment and its interest is added to the balance. When the installments already fill the maximum weeks, the form lowers them to keep the term.
 - **Credit**: the simulated and stored payment plans number grace weeks and installments together from 1, show each grace week in its place and add a *Periodo gracia* column (*Total* or *Sin gracia*). The purchase summary shows the grace weeks instead of grace days.
 - **Catalog, Credit and Customers**: the product, purchase, installment and customer lists filter with chips that show their counts, have a search box that can be cleared and focused with the `/` key, and explain an empty result.
 - **Shared**: an error alert on a list offers *Reintentar* to load it again.
@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Layout**: the browser tab and home screen icon is the AlToque Pay llama, with a matching theme color on phones.
 - **Testing**: `tests/responsive.mjs` checks with Playwright that the public and store pages do not overflow from 320 to 1440 px; the README explains how to run it.
 - **Core**: Spanish messages for `LATE_TEA_NOT_ABOVE_TEA` and `INVALID_GRACE_WEEKS`, which explains the grace rules.
-- **Core**: Spanish messages for the backend `2.0.0` errors `PRICE_TOO_LOW` (with the field and the minimum the API sends), `TEA_NOT_ABOVE_ZERO` (including a customer account saved with TEA 0 before 2.0.0, which asks to edit the account's TEA first) and `INSTALLMENTS_CANNOT_BE_EQUAL` (which suggests fewer installments), and `INVALID_MAX_WEEKS` now says 1 to 20.
+- **Core**: Spanish messages for the backend `2.0.0` errors `PRICE_TOO_LOW` (with the field and the minimum the API sends), `TEA_NOT_ABOVE_ZERO` (including a customer account saved with TEA 0 before 2.0.0, which asks to edit the account's TEA first) and `INSTALLMENTS_CANNOT_BE_EQUAL` (which suggests fewer installments), and `INVALID_MAX_WEEKS` now says 1 to 20; `MAX_WEEKS_EXCEEDED` shows the maximum weeks the API sends.
 
 ### Changed
 - **Stores, Customers and Regulation**: the store profile and the customer forms require the late rate to be higher than the TEA, as the API now does, instead of checking it against the BCRP late cap. The BCRP caps page and the store profile no longer show a late cap.

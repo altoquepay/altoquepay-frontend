@@ -100,10 +100,16 @@ describe('parseError for backend 2.0.0', () => {
   });
 
   it('says the weeks range is 1 to 20', () => {
-    expect(fail('INVALID_MAX_WEEKS', 'max_weeks').message).toContain('entre 1 y 20');
+    expect(fail('INVALID_MAX_WEEKS', 'max_weeks').message).toBe('Las semanas máximas deben estar entre 1 y 20.');
   });
 
   it('suggests fewer installments when none is equal', () => {
-    expect(fail('INSTALLMENTS_CANNOT_BE_EQUAL', 'installments_count').message).toContain('Elige menos cuotas');
+    expect(fail('INSTALLMENTS_CANNOT_BE_EQUAL', 'installments_count').message).toBe(
+      'Con este monto no salen cuotas iguales. Elige menos cuotas.',
+    );
+  });
+
+  it('shows the maximum weeks the API sends in details', () => {
+    expect(fail('MAX_WEEKS_EXCEEDED', 'grace_weeks', { max: 12 }).message).toMatch(/\(12\)$/);
   });
 });

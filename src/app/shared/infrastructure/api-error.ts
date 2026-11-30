@@ -72,8 +72,8 @@ const MESSAGES: Record<string, string> = {
   STORE_INACTIVE: 'La bodega está desactivada.',
   STORE_NOT_TRUSTED:
     'Esta bodega no puede restaurar tu acceso. Pide el código en una bodega que ya ves en tu portal o contacta a soporte de AlToque Pay.',
-  UNSUPPORTED_IMAGE_TYPE: 'La imagen debe ser JPEG, PNG o WebP.',
   TEA_NOT_ABOVE_ZERO: 'La TEA debe ser mayor que 0.',
+  UNSUPPORTED_IMAGE_TYPE: 'La imagen debe ser JPEG, PNG o WebP.',
   USERNAME_TAKEN: 'Ya existe un usuario con ese DNI.',
   USER_INACTIVE: 'Este usuario fue desactivado.',
 };
@@ -148,7 +148,9 @@ export function parseError(err: unknown): ParsedError {
     for (const e of body.details?.errors ?? []) fieldErrors[e.field] = e.message;
     let message = MESSAGES[body.code] ?? body.message ?? 'Ocurrió un error.';
     // Algunos mensajes del backend traen un valor útil (monto, tope, fecha): lo añadimos.
-    const detail = extractValue(body.message ?? '');
+    // MAX_WEEKS_EXCEEDED trae el tope en details.max desde la 2.0.0; el mensaje en inglés queda de respaldo.
+    const max = body.code === 'MAX_WEEKS_EXCEEDED' ? body.details?.max : undefined;
+    const detail = max != null ? String(max) : extractValue(body.message ?? '');
     if (detail && ['CREDIT_LIMIT_EXCEEDED', 'RATE_ABOVE_BCRP_CAP', 'MAX_WEEKS_EXCEEDED', 'PAYMENT_EXCEEDS_DUE',
       'PARTIAL_PAYMENT_NOT_ALLOWED', 'NO_BCRP_CAP_IN_FORCE', 'CYCLE_CLOSED'].includes(body.code)) {
       message += ` (${detail})`;
