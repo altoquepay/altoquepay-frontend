@@ -175,7 +175,7 @@
   </div>
   <app-error [message]="error()" />
   @if (accountNeedsTea() && customer(); as c) {
-    <p class="small"><a [routerLink]="['/store/customers', c.id]">Editar la TEA de la cuenta</a></p>
+    <p class="small"><a [routerLink]="['/store/customers', c.id]" [queryParams]="{ tab: 'edit' }">Editar la TEA de la cuenta</a></p>
   }
   @let s = sim();
   <div class="summary-bar">

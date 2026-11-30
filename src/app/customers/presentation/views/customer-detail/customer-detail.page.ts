@@ -37,6 +37,8 @@ export class CustomerDetailPage implements OnInit {
   private readonly purchasesApi = inject(PurchasesService);
   private toast = inject(ToastService);
   id = input.required<string>();
+  // ?tab=edit llega desde Nueva compra cuando la TEA de la cuenta es 0
+  startTab = input<string | undefined>(undefined, { alias: 'tab' });
   acc = signal<CustomerAccount | null>(null);
   code = signal<AccessCode | null>(null);
   tab = signal<Tab>('purchases');
@@ -59,6 +61,8 @@ export class CustomerDetailPage implements OnInit {
       error: (e) => this.error.set(parseError(e).message),
     });
     this.loadPurchases(1);
+    const t = this.startTab();
+    if (t === 'purchases' || t === 'cycles' || t === 'payments' || t === 'edit') this.setTab(t);
   }
 
   setTab(t: Tab): void {
