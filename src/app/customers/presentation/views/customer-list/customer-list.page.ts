@@ -1,6 +1,6 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { map } from 'rxjs';
-import { lateTeaProblem } from '../../../../shared/presentation/validators/rates';
+import { lateTeaProblem, teaProblem } from '../../../../shared/presentation/validators/rates';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { parseError } from '../../../../shared/infrastructure/api-error';
@@ -135,6 +135,15 @@ export class CustomerListPage implements OnInit {
     }
     if (this.form.payment_day <= this.form.cutoff_day) {
       this.formError.set('El día de pago debe ser posterior al día de corte.');
+      return;
+    }
+    const teaErr = teaProblem(this.form.tea);
+    if (teaErr) {
+      this.formError.set(teaErr);
+      return;
+    }
+    if (this.form.max_weeks < 1 || this.form.max_weeks > 20) {
+      this.formError.set('Las semanas máximas deben estar entre 1 y 20.');
       return;
     }
     const lateProblem = lateTeaProblem(this.form.tea, this.form.late_tea);

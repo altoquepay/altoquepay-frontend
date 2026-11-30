@@ -109,7 +109,7 @@
         <div class="form-row">
           <label class="field">TEA (%)<input name="tea" inputmode="decimal" [(ngModel)]="m.tea" required pattern="^\d+(\.\d{1,7})?$" /></label>
           <label class="field">TEA moratoria (%)<input name="late" inputmode="decimal" [(ngModel)]="m.late_tea" required pattern="^\d+(\.\d{1,7})?$" /></label>
-          <label class="field">Semanas máx.<input name="weeks" type="number" min="1" max="99" [(ngModel)]="m.max_weeks" required /></label>
+          <label class="field">Semanas máx. <small>de 1 a 20</small><input name="weeks" type="number" min="1" max="20" [(ngModel)]="m.max_weeks" required /></label>
         </div>
         <div class="actions"><button class="btn" [disabled]="busy() || f.invalid">Guardar</button></div>
       </form>
