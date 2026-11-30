@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Core**: Spanish messages for the backend `2.0.0` errors `PRICE_TOO_LOW` (with the field and the minimum the API sends), `TEA_NOT_ABOVE_ZERO` (including a customer account saved with TEA 0 before 2.0.0, which asks to edit the account's TEA first) and `INSTALLMENTS_CANNOT_BE_EQUAL` (which suggests fewer installments), and `INVALID_MAX_WEEKS` now says 1 to 20; `MAX_WEEKS_EXCEEDED` shows the maximum weeks the API sends.
 
 ### Changed
+- **Stores**: the store profile requires a TEA above 0 and a maximum of 1 to 20 weekly installments, as backend `2.0.0` does.
 - **Stores, Customers and Regulation**: the store profile and the customer forms require the late rate to be higher than the TEA, as the API now does, instead of checking it against the BCRP late cap. The BCRP caps page and the store profile no longer show a late cap.
 - **Layout**: every page fits phones, tablets and laptops. Grids, lists and form rows shrink with the screen, wide tables scroll inside their card, on phones figures go two per row and the main action of a form stays at the bottom of the screen.
 - **Architecture**: each bounded context is split into `domain`, `infrastructure` and `presentation` layers and declares its own routes; `core/` moved into the `iam` and `shared` contexts. The README describes the layers.

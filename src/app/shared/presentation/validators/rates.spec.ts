@@ -1,4 +1,4 @@
-import { lateTeaProblem } from './rates';
+import { lateTeaProblem, teaProblem } from './rates';
 
 describe('late rate rule', () => {
   it('accepts a late rate above the TEA, with no upper limit', () => {
@@ -18,5 +18,20 @@ describe('late rate rule', () => {
     expect(lateTeaProblem('', '60')).toBeNull();
     expect(lateTeaProblem('40', null)).toBeNull();
     expect(lateTeaProblem(undefined, undefined)).toBeNull();
+  });
+});
+
+describe('TEA above zero rule', () => {
+  it.each(['0', '0.0000000'])('rejects a TEA of %s%%', (tea) => {
+    expect(teaProblem(tea)).toBe('La TEA debe ser mayor que 0.');
+  });
+
+  it('accepts the lowest TEA the API takes', () => {
+    expect(teaProblem('0.0000026')).toBeNull();
+  });
+
+  it('leaves the check to the required field while the TEA is missing', () => {
+    expect(teaProblem('')).toBeNull();
+    expect(teaProblem(null)).toBeNull();
   });
 });
