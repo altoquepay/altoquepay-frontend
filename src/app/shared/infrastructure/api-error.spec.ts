@@ -73,3 +73,43 @@ describe('parseError for payment plans and late rates', () => {
     expect(parseError(err).message).toContain(message);
   });
 });
+
+describe('parseError for backend 2.0.0', () => {
+  const fail = (code: string, field: string | null, details: object | null = null) =>
+    parseError(new HttpErrorResponse({ status: 422, error: { code, message: 'English message', field, details } }));
+
+  it.each([
+    ['list_price', 'El precio de lista debe ser de al menos S/ 0.10.'],
+    ['cash_price', 'El precio al contado debe ser de al menos S/ 0.10.'],
+  ])('names the %s in PRICE_TOO_LOW', (field, message) => {
+    expect(fail('PRICE_TOO_LOW', field, { min: '0.10' }).message).toBe(message);
+  });
+
+  it('falls back to the generic price message without field', () => {
+    expect(fail('PRICE_TOO_LOW', null).message).toBe('El precio debe ser de al menos S/ 0.10.');
+  });
+
+  it('explains TEA_NOT_ABOVE_ZERO on a form field', () => {
+    expect(fail('TEA_NOT_ABOVE_ZERO', 'tea').message).toBe('La TEA debe ser mayor que 0.');
+  });
+
+  it('explains TEA_NOT_ABOVE_ZERO of the customer account when there is no field', () => {
+    expect(fail('TEA_NOT_ABOVE_ZERO', null).message).toBe(
+      'La cuenta de este cliente tiene TEA 0. Edita primero su TEA para poder venderle al crédito.',
+    );
+  });
+
+  it('says the weeks range is 1 to 20', () => {
+    expect(fail('INVALID_MAX_WEEKS', 'max_weeks').message).toBe('Las semanas máximas deben estar entre 1 y 20.');
+  });
+
+  it('suggests fewer installments when none is equal', () => {
+    expect(fail('INSTALLMENTS_CANNOT_BE_EQUAL', 'installments_count').message).toBe(
+      'Con este monto no salen cuotas iguales. Elige menos cuotas.',
+    );
+  });
+
+  it('shows the maximum weeks the API sends in details', () => {
+    expect(fail('MAX_WEEKS_EXCEEDED', 'grace_weeks', { max: 12 }).message).toMatch(/\(12\)$/);
+  });
+});

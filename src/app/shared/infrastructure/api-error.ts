@@ -24,6 +24,7 @@ const MESSAGES: Record<string, string> = {
   DUPLICATE_PRODUCT: 'Cada producto va en un solo ítem.',
   EMAIL_TAKEN: 'El email ya está registrado.',
   IMAGE_TOO_LARGE: 'La imagen debe pesar como máximo 2 MB.',
+  INSTALLMENTS_CANNOT_BE_EQUAL: 'Con este monto no salen cuotas iguales. Elige menos cuotas.',
   INSTALLMENT_OUT_OF_ORDER: 'Primero hay que pagar una cuota anterior de esta compra.',
   INVALID_ACCESS_CODE: 'El código de acceso no es válido o ya venció. Pide uno nuevo a la bodega.',
   INVALID_AMOUNT: 'El monto debe ser un número no negativo dentro del rango permitido.',
@@ -37,7 +38,7 @@ const MESSAGES: Record<string, string> = {
   INVALID_FULL_NAME: 'El nombre completo no es válido.',
   INVALID_GRACE_WEEKS: 'Las semanas de gracia solo aplican a compras en cuotas, no se repiten y la última semana siempre paga una cuota.',
   INVALID_INSTALLMENTS_COUNT: 'Una compra de fecha única no lleva cuotas.',
-  INVALID_MAX_WEEKS: 'Las semanas máximas deben estar entre 1 y 99.',
+  INVALID_MAX_WEEKS: 'Las semanas máximas deben estar entre 1 y 20.',
   INVALID_NAME: 'El nombre no es válido.',
   INVALID_PASSWORD: 'La contraseña debe tener entre 8 y 128 caracteres.',
   INVALID_PAYMENT_TARGET: 'Ese tipo de pago necesita otro identificador.',
@@ -60,6 +61,7 @@ const MESSAGES: Record<string, string> = {
   PAYMENT_EXCEEDS_DUE: 'El pago es mayor que el monto adeudado.',
   PAYMENT_KIND_MISMATCH: 'El tipo de pago no corresponde a lo seleccionado.',
   PREPAYMENT_WITH_OVERDUE: 'La compra tiene cuotas vencidas: págalas antes de cancelar el resto.',
+  PRICE_TOO_LOW: 'El precio debe ser de al menos S/ 0.10.',
   PRODUCT_CODE_TAKEN: 'Otro producto de la bodega ya tiene ese código.',
   PRODUCT_NOT_AVAILABLE: 'Algunos productos no existen, están inactivos o son de otra bodega.',
   PURCHASE_IN_FUTURE: 'La compra no puede tener fecha futura.',
@@ -70,6 +72,7 @@ const MESSAGES: Record<string, string> = {
   STORE_INACTIVE: 'La bodega está desactivada.',
   STORE_NOT_TRUSTED:
     'Esta bodega no puede restaurar tu acceso. Pide el código en una bodega que ya ves en tu portal o contacta a soporte de AlToque Pay.',
+  TEA_NOT_ABOVE_ZERO: 'La TEA debe ser mayor que 0.',
   UNSUPPORTED_IMAGE_TYPE: 'La imagen debe ser JPEG, PNG o WebP.',
   USERNAME_TAKEN: 'Ya existe un usuario con ese DNI.',
   USER_INACTIVE: 'Este usuario fue desactivado.',
@@ -145,7 +148,9 @@ export function parseError(err: unknown): ParsedError {
     for (const e of body.details?.errors ?? []) fieldErrors[e.field] = e.message;
     let message = MESSAGES[body.code] ?? body.message ?? 'Ocurrió un error.';
     // Algunos mensajes del backend traen un valor útil (monto, tope, fecha): lo añadimos.
-    const detail = extractValue(body.message ?? '');
+    // MAX_WEEKS_EXCEEDED trae el tope en details.max desde la 2.0.0; el mensaje en inglés queda de respaldo.
+    const max = body.code === 'MAX_WEEKS_EXCEEDED' ? body.details?.max : undefined;
+    const detail = max != null ? String(max) : extractValue(body.message ?? '');
     if (detail && ['CREDIT_LIMIT_EXCEEDED', 'RATE_ABOVE_BCRP_CAP', 'MAX_WEEKS_EXCEEDED', 'PAYMENT_EXCEEDS_DUE',
       'PARTIAL_PAYMENT_NOT_ALLOWED', 'NO_BCRP_CAP_IN_FORCE', 'CYCLE_CLOSED'].includes(body.code)) {
       message += ` (${detail})`;
@@ -156,6 +161,13 @@ export function parseError(err: unknown): ParsedError {
       message = label ? `Revisa el campo "${label}".` : MESSAGES['VALIDATION_ERROR'];
     }
     if (body.code === 'INVALID_DAY_RANGE' && body.field === 'payment_day') message = 'El día de pago debe estar entre 1 y 28.';
+    if (body.code === 'PRICE_TOO_LOW' && body.field && FIELD_LABELS[body.field]) {
+      message = `El ${FIELD_LABELS[body.field]} debe ser de al menos S/ ${body.details?.min ?? '0.10'}.`;
+    }
+    // Sin campo: la cuenta del cliente quedó con TEA 0 antes de la 2.0.0 (compra o simulación).
+    if (body.code === 'TEA_NOT_ABOVE_ZERO' && !body.field) {
+      message = 'La cuenta de este cliente tiene TEA 0. Edita primero su TEA para poder venderle al crédito.';
+    }
     return { code: body.code, message, field: body.field ?? null, fieldErrors };
   }
   return { code: 'UNKNOWN', message: 'Ocurrió un error inesperado.', field: null, fieldErrors: {} };
