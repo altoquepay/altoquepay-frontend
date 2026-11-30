@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Requires the backend API with the course French installment (after `2.0.0`).
+
+### Changed
+- **Credit**: the `TOO_MANY_INSTALLMENTS` error, which replaces `INSTALLMENTS_CANNOT_BE_EQUAL`, says in Spanish to choose fewer installments. The help page explains that each weekly installment is worked out over the balance left, so two may differ by a cent and they go up after a grace week.
+
 ## [1.0.0] - 2026-11-30
 
 Requires backend API `2.0.0`: it rejects TEAs of 0, more than 20 weeks and prices below S/ 0.10, which earlier versions of this app still allowed.
