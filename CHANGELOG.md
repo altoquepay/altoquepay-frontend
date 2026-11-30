@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-30
+
+Requires backend API `2.0.0`: it rejects TEAs of 0, more than 20 weeks and prices below S/ 0.10, which earlier versions of this app still allowed.
+
 ### Added
 - **Credit**: a weekly purchase can include weeks of total grace, picked one by one anywhere in the plan except the last week, within the customer's maximum weeks. A grace week has no payment and its interest is added to the balance. When the installments already fill the maximum weeks, the form lowers them to keep the term.
 - **Credit**: the simulated and stored payment plans number grace weeks and installments together from 1, show each grace week in its place and add a *Periodo gracia* column (*Total* or *Sin gracia*). The purchase summary shows the grace weeks instead of grace days.
