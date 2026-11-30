@@ -1,5 +1,5 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { lateTeaProblem } from '../../../../shared/presentation/validators/rates';
+import { lateTeaProblem, teaProblem } from '../../../../shared/presentation/validators/rates';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { parseError } from '../../../../shared/infrastructure/api-error';
@@ -81,9 +81,18 @@ export class StoreProfilePage implements OnInit {
       this.preferencesError.set('El día de pago debe ser posterior al día de corte.');
       return;
     }
+    const teaErr = teaProblem(this.m.default_tea);
+    if (teaErr) {
+      this.preferencesError.set(teaErr);
+      return;
+    }
     const c = this.cap();
     if (c && Number(this.m.default_tea) > Number(c.max_tea)) {
       this.preferencesError.set(`La TEA supera el tope del BCRP (${c.max_tea}%).`);
+      return;
+    }
+    if (this.m.default_max_weeks < 1 || this.m.default_max_weeks > 20) {
+      this.preferencesError.set('Las semanas máximas deben estar entre 1 y 20.');
       return;
     }
     const lateProblem = lateTeaProblem(this.m.default_tea, this.m.default_late_tea);
