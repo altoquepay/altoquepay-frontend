@@ -31,8 +31,18 @@ describe('PurchaseNewPage', () => {
     const page = fixture.componentInstance;
     page.pickCustomer(account);
     page.addProduct(rice);
-    return { page, sent: () => simulatePurchase.mock.lastCall?.[0] as RegisterPurchase, simulatePurchase };
+    return { fixture, page, sent: () => simulatePurchase.mock.lastCall?.[0] as RegisterPurchase, simulatePurchase };
   }
+
+  it('shows the cutoff and payment days only for a single date purchase', () => {
+    const { fixture, page } = create();
+    const text = () => (fixture.detectChanges(), (fixture.nativeElement as HTMLElement).textContent);
+
+    expect(text()).not.toContain('Día de corte');
+    page.setMode('SINGLE_DATE');
+    expect(text()).toContain('Día de corte');
+    expect(text()).toContain('Día de pago');
+  });
 
   it('starts without grace, with every week as an installment', () => {
     const { page, sent } = create();
