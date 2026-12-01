@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-01
+
 ### Fixed
 - **Credit**: *Nueva venta* shows the customer's cutoff and payment days only for a purchase paid on a set date. Weekly installments fall due counting from the purchase date, so those days never changed them.
 
