@@ -107,12 +107,15 @@
       </div>
 
       @let acc = customer();
-      <div class="form-row two">
-        <label class="field">Día de corte
-          <span class="input-icon"><app-icon name="calendar" [size]="17" /><input [value]="acc ? acc.cutoff_day + ' de cada mes' : '—'" readonly /></span></label>
-        <label class="field">Día de pago
-          <span class="input-icon"><app-icon name="calendar" [size]="17" /><input [value]="acc ? acc.payment_day + ' de cada mes' : '—'" readonly /></span></label>
-      </div>
+      <!-- Las cuotas semanales vencen contando desde la compra: el corte y el pago del mes no las afectan. -->
+      @if (mode() === 'SINGLE_DATE') {
+        <div class="form-row two">
+          <label class="field">Día de corte
+            <span class="input-icon"><app-icon name="calendar" [size]="17" /><input [value]="acc ? acc.cutoff_day + ' de cada mes' : '—'" readonly /></span></label>
+          <label class="field">Día de pago
+            <span class="input-icon"><app-icon name="calendar" [size]="17" /><input [value]="acc ? acc.payment_day + ' de cada mes' : '—'" readonly /></span></label>
+        </div>
+      }
       <div class="form-row three">
         <label class="field">Tipo de tasa<input value="Efectiva anual (TEA)" readonly /></label>
         <label class="field">TEA
@@ -152,7 +155,7 @@
           <label class="field">Gracia total<input [value]="graceLabel(graceWeeks())" readonly /></label>
         </div>
       }
-      <p class="muted small" style="margin: -4px 0 0">Las tasas y fechas salen de las condiciones del cliente; cámbialas en Clientes.</p>
+      <p class="muted small" style="margin: -4px 0 0">Las tasas{{ mode() === 'SINGLE_DATE' ? ' y fechas' : '' }} salen de las condiciones del cliente; cámbialas en Clientes.</p>
 
       @if (mode() === 'WEEKLY') {
         <div class="info-box">
