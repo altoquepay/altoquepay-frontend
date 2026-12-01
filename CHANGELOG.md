@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-01
+
+### Fixed
+- **Credit**: *Nueva venta* shows the customer's cutoff and payment days only for a purchase paid on a set date. Weekly installments fall due counting from the purchase date, so those days never changed them.
+
 ## [1.0.1] - 2026-11-30
 
 Requires backend API `2.1.0`, which counts the grace interest in a purchase's interest. With `2.0.0`, amount plus interest would fall short of the total of a purchase with grace weeks.
